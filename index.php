@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculadora">
+    <input type="text" id="pantalla" disabled>
+
+    <div class="botones">
+        <button onclick="limpiar()">C</button>
+        <button onclick="agregar('/')">÷</button>
+        <button onclick="agregar('*')">×</button>
+        <button onclick="borrar()">←</button>
+
+        <button onclick="agregar('7')">7</button>
+        <button onclick="agregar('8')">8</button>
+        <button onclick="agregar('9')">9</button>
+        <button onclick="agregar('-')">−</button>
+
+        <button onclick="agregar('4')">4</button>
+        <button onclick="agregar('5')">5</button>
+        <button onclick="agregar('6')">6</button>
+        <button onclick="agregar('+')">+</button>
+
+        <button onclick="agregar('1')">1</button>
+        <button onclick="agregar('2')">2</button>
+        <button onclick="agregar('3')">3</button>
+        <button onclick="calcular()" class="igual">=</button>
+
+        <button onclick="agregar('0')" class="cero">0</button>
+        <button onclick="agregar('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const pantalla = document.getElementById("pantalla");
+
+    function agregar(valor) {
+        pantalla.value += valor;
+    }
+
+    function limpiar() {
+        pantalla.value = "";
+    }
+
+    function borrar() {
+        pantalla.value = pantalla.value.slice(0, -1);
+    }
+
+    function calcular() {
+        try {
+            pantalla.value = eval(pantalla.value);
+        } catch {
+            pantalla.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
